@@ -239,7 +239,7 @@ function expectRefused(result, statusCode) {
 function expectOriginLogin(result) {
   expect(result.exitCode).toBe(0);
   expect(result.dockerArgs).toEqual([
-    'login', '-u', 'AWS', '-p', originPassword, `https://${registry}`
+    'login', '-u', 'AWS', '--password-stdin', `https://${registry}`
   ]);
   expect(result.output).toContain('registry<<');
   expect(result.output).toContain(registry);

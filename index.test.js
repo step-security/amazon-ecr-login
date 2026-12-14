@@ -138,8 +138,8 @@ describe('Login to ECR', () => {
     expect(exec.exec).toHaveBeenCalledTimes(1);
     const [command, args, options] = exec.exec.mock.calls[0];
     expect(command).toBe('docker');
-    expect(args).toEqual(['login', '-u', 'hello', '-p', 'world', 'https://123456789012.dkr.ecr.aws-region-1.amazonaws.com']);
-    expect(Object.keys(options).sort()).toEqual(['ignoreReturnCode', 'listeners', 'silent']);
+    expect(args).toEqual(['login', '-u', 'hello', '--password-stdin', 'https://123456789012.dkr.ecr.aws-region-1.amazonaws.com']);
+    expect(Object.keys(options).sort()).toEqual(['ignoreReturnCode', 'input', 'listeners', 'silent']);
     expect(options.silent).toBe(true);
     expect(options.ignoreReturnCode).toBe(true);
     expect(core.setSecret).toHaveBeenCalledTimes(1);
@@ -204,7 +204,7 @@ describe('Login to ECR', () => {
     })).toHaveLength(1);
     expect(exec.exec).toHaveBeenCalledWith(
       'docker',
-      ['login', '-u', 'AWS', '-p', 'raw:global-token', 'https://123456789012.dkr.ecr.us-west-2.amazonaws.com'],
+      ['login', '-u', 'AWS', '--password-stdin', 'https://123456789012.dkr.ecr.us-west-2.amazonaws.com'],
       expect.anything());
     expect(core.setOutput).toHaveBeenCalledWith(
       'docker_username_123456789012_dkr_ecr_us_west_2_amazonaws_com',
@@ -237,8 +237,8 @@ describe('Login to ECR', () => {
     expect(exec.exec).toHaveBeenCalledTimes(1);
     const [command, args, options] = exec.exec.mock.calls[0];
     expect(command).toBe('docker');
-    expect(args).toEqual(['login', '-u', 'AWS', '-p', 'global-token', 'https://123456789012.dkr.ecr.us-west-2.amazonaws.com']);
-    expect(Object.keys(options).sort()).toEqual(['ignoreReturnCode', 'listeners', 'silent']);
+    expect(args).toEqual(['login', '-u', 'AWS', '--password-stdin', 'https://123456789012.dkr.ecr.us-west-2.amazonaws.com']);
+    expect(Object.keys(options).sort()).toEqual(['ignoreReturnCode', 'input', 'listeners', 'silent']);
     expect(options.silent).toBe(true);
     expect(options.ignoreReturnCode).toBe(true);
     expect(core.setSecret.mock.invocationCallOrder[0])
@@ -270,7 +270,7 @@ describe('Login to ECR', () => {
 
     expect(exec.exec).toHaveBeenCalledWith(
       'docker',
-      ['login', '-u', 'AWS', '-p', 'global-token', proxyEndpoint],
+      ['login', '-u', 'AWS', '--password-stdin', proxyEndpoint],
       expect.anything());
   });
 
@@ -290,7 +290,7 @@ describe('Login to ECR', () => {
 
     expect(exec.exec).toHaveBeenCalledWith(
       'docker',
-      ['login', '-u', 'AWS', '-p', 'global-token', proxyEndpoint],
+      ['login', '-u', 'AWS', '--password-stdin', proxyEndpoint],
       expect.anything());
   });
 
@@ -308,12 +308,12 @@ describe('Login to ECR', () => {
     expect(exec.exec).toHaveBeenNthCalledWith(
       1,
       'docker',
-      ['login', '-u', 'AWS', '-p', 'global-token', 'https://123456789012.dkr.ecr.us-west-2.amazonaws.com'],
+      ['login', '-u', 'AWS', '--password-stdin', 'https://123456789012.dkr.ecr.us-west-2.amazonaws.com'],
       expect.anything());
     expect(exec.exec).toHaveBeenNthCalledWith(
       2,
       'docker',
-      ['login', '-u', 'AWS', '-p', 'global-token', 'https://111111111111.dkr.ecr.us-west-2.amazonaws.com'],
+      ['login', '-u', 'AWS', '--password-stdin', 'https://111111111111.dkr.ecr.us-west-2.amazonaws.com'],
       expect.anything());
   });
 
@@ -373,7 +373,7 @@ describe('Login to ECR', () => {
     expect(core.setFailed).not.toHaveBeenCalled();
     expect(exec.exec).toHaveBeenCalledWith(
       'docker',
-      ['login', '-u', 'AWS', '-p', 'global-token', 'https://123456789012.dkr.ecr.us-west-2.amazonaws.com'],
+      ['login', '-u', 'AWS', '--password-stdin', 'https://123456789012.dkr.ecr.us-west-2.amazonaws.com'],
       expect.anything());
   });
 
@@ -393,7 +393,7 @@ describe('Login to ECR', () => {
     expect(exec.exec).toHaveBeenCalledTimes(1);
     expect(exec.exec).toHaveBeenCalledWith(
       'docker',
-      ['login', '-u', 'AWS', '-p', token, 'https://210987654321.dkr.ecr.us-west-2.amazonaws.com'],
+      ['login', '-u', 'AWS', '--password-stdin', 'https://210987654321.dkr.ecr.us-west-2.amazonaws.com'],
       expect.anything());
     expect(core.setOutput).toHaveBeenCalledWith(
       'registry',
@@ -440,7 +440,7 @@ describe('Login to ECR', () => {
     expect(core.setFailed).not.toHaveBeenCalled();
     expect(exec.exec).toHaveBeenCalledWith(
       'docker',
-      ['login', '-u', 'AWS', '-p', token, proxyEndpoint],
+      ['login', '-u', 'AWS', '--password-stdin', proxyEndpoint],
       expect.anything());
   });
 
@@ -484,7 +484,7 @@ describe('Login to ECR', () => {
     expect(exec.exec).toHaveBeenCalledTimes(1);
     expect(exec.exec).toHaveBeenCalledWith(
       'docker',
-      ['login', '-u', 'AWS', '-p', token, 'https://123456789012.dkr.ecr.us-west-2.amazonaws.com'],
+      ['login', '-u', 'AWS', '--password-stdin', 'https://123456789012.dkr.ecr.us-west-2.amazonaws.com'],
       expect.anything());
   });
 
@@ -538,7 +538,7 @@ describe('Login to ECR', () => {
     expect(signinMock.commandCalls(CreateBearerTokenCommand)).toHaveLength(1);
     expect(exec.exec).toHaveBeenCalledWith(
       'docker',
-      ['login', '-u', 'AWS', '-p', 'global-token', 'https://123456789012.dkr.ecr-fips.us-gov-west-1.amazonaws.com'],
+      ['login', '-u', 'AWS', '--password-stdin', 'https://123456789012.dkr.ecr-fips.us-gov-west-1.amazonaws.com'],
       expect.anything());
   });
 
@@ -560,7 +560,7 @@ describe('Login to ECR', () => {
     expect(signinMock.commandCalls(CreateBearerTokenCommand)).toHaveLength(1);
     expect(exec.exec).toHaveBeenCalledWith(
       'docker',
-      ['login', '-u', 'AWS', '-p', 'global-token', 'https://123456789012.dkr.ecr-fips.us-west-2.amazonaws.com'],
+      ['login', '-u', 'AWS', '--password-stdin', 'https://123456789012.dkr.ecr-fips.us-west-2.amazonaws.com'],
       expect.anything());
   });
 
@@ -679,7 +679,7 @@ describe('Login to ECR', () => {
     expect(signinMock.calls()).toHaveLength(0);
     expect(exec.exec).toHaveBeenCalledWith(
       'docker',
-      ['login', '-u', 'AWS', '-p', 'regional-token', mreEndpoint],
+      ['login', '-u', 'AWS', '--password-stdin', mreEndpoint],
       expect.anything());
   });
 
@@ -1103,7 +1103,7 @@ describe('Login to ECR Public', () => {
       expect(ecrPublicMock.commandCalls(GetAuthorizationTokenCommandPublic, {})).toHaveLength(1);
       expect(exec.exec).toHaveBeenCalledWith(
         'docker',
-        ['login', '-u', 'hello', '-p', 'world', 'public.ecr.aws'],
+        ['login', '-u', 'hello', '--password-stdin', 'public.ecr.aws'],
         expect.anything());
     });
 
