@@ -5,12 +5,8 @@ import { NodeHttpHandler } from '@aws-sdk/node-http-handler';
 import { fromHttp } from '@aws-sdk/credential-providers';
 import { ECRClient, GetAuthorizationTokenCommand } from '@aws-sdk/client-ecr';
 import { ECRPUBLICClient, GetAuthorizationTokenCommand as GetAuthorizationTokenCommandPublic } from '@aws-sdk/client-ecr-public';
-<<<<<<< 89d143278e47862bd42686cddd36d3959b85fb95
-import { realpathSync, existsSync, readFileSync } from 'node:fs';
-=======
 import { SigninClient, CreateBearerTokenCommand } from '@aws-sdk/client-signin';
-import { realpathSync } from 'node:fs';
->>>>>>> 0fb0f96b3b35a83c041129f055876d9db95546be
+import { realpathSync, existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import axios from 'axios';
 
@@ -45,7 +41,11 @@ const REGISTRY_TYPES = {
   public: 'public'
 };
 
-<<<<<<< 89d143278e47862bd42686cddd36d3959b85fb95
+const TOKEN_TYPES = {
+  regional: 'regional-token',
+  global: 'global-token'
+};
+
 async function validateSubscription() {
   let repoPrivate;
   const eventPath = process.env.GITHUB_EVENT_PATH;
@@ -81,12 +81,6 @@ async function validateSubscription() {
     core.info('Timeout or API not reachable. Continuing to next step.');
   }
 }
-=======
-const TOKEN_TYPES = {
-  regional: 'regional-token',
-  global: 'global-token'
-};
->>>>>>> 0fb0f96b3b35a83c041129f055876d9db95546be
 
 function configureProxy(httpProxy) {
   const proxyFromEnv = process.env.HTTP_PROXY || process.env.http_proxy;
